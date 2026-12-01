@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Carols Under the Christmas Lights | FOLJ Hyderabad</title>
+  <meta name="description" content="You are warmly invited to celebrate Christmas with us. Join us for Christmas carols, joyful fellowship and the celebration of our Lord Jesus Christ." />
+  <meta name="theme-color" content="#101817" />
+
+  <!--
+    =========================================================================
+    OPEN GRAPH / WHATSAPP LINK PREVIEW METADATA
+    =========================================================================
+    IMPORTANT — AFTER PUBLISHING YOUR WEBSITE:
+    WhatsApp preview crawlers require full absolute HTTPS URLs and do not
+    execute JavaScript. Replace "https://YOUR-LIVE-DOMAIN.com" below with
+    your actual hosted URL (for example: https://folj-christmas.netlify.app).
+
+    OPTIONAL LANDSCAPE THUMBNAIL:
+    If you prefer a dedicated 1200x630 landscape preview image for WhatsApp,
+    upload "preview.jpg" into the same folder as index.html and change
+    "poster.jpg" to "preview.jpg" in og:image and twitter:image below.
+    =========================================================================
+  -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FOLJ Hyderabad — Ankit Sajwan Ministries" />
+  <meta property="og:title" content="Carols Under the Christmas Lights | FOLJ Hyderabad" />
+  <meta property="og:description" content="You are warmly invited to celebrate Christmas with us. Join us for Christmas carols, joyful fellowship and the celebration of our Lord Jesus Christ." />
+  <meta property="og:url" content="https://YOUR-LIVE-DOMAIN.com/" />
+  <meta property="og:image" content="https://YOUR-LIVE-DOMAIN.com/poster.jpg" />
+  <meta property="og:image:alt" content="Carols Under the Christmas Lights — FOLJ Hyderabad Christmas Invitation Poster" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Carols Under the Christmas Lights | FOLJ Hyderabad" />
+  <meta name="twitter:description" content="You are warmly invited to celebrate Christmas with us. Join us for Christmas carols, joyful fellowship and the celebration of our Lord Jesus Christ." />
+  <meta name="twitter:image" content="https://YOUR-LIVE-DOMAIN.com/poster.jpg" />
+
+  <!-- Premium English & Devanagari (Hindi) Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Hind:wght@400;500;600&family=Manrope:wght@300;400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+  </script>
+</head>
+<body>
+  <!-- Ambient Golden Particle Canvas -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Fine Paper Grain Texture -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Top Utility Bar: Language Toggle (Top-Left) & Music Control (Top-Right) -->
+  <div class="top-controls" role="region" aria-label="Invitation controls">
+    <!-- Bilingual Language Toggle (Visible on all 6 chapters) -->
+    <div id="lang-switcher" class="lang-switcher" role="group" aria-label="Choose language">
+      <button
+        id="lang-en-btn"
+        class="lang-btn is-active"
+        type="button"
+        data-lang="en"
+        aria-pressed="true"
+        lang="en"
+      >English</button>
+      <span class="lang-divider" aria-hidden="true">|</span>
+      <button
+        id="lang-hi-btn"
+        class="lang-btn"
+        type="button"
+        data-lang="hi"
+        aria-pressed="false"
+        lang="hi"
+      >हिन्दी</button>
+    </div>
+
+    <!-- Floating Music Control (Hidden automatically if music.mp3 is unavailable) -->
+    <div id="music-control" class="music-control is-hidden" role="region" aria-label="Background Christmas music controls">
+      <button id="music-play-btn" class="music-btn" type="button" aria-label="Play background music" aria-pressed="false" title="Play or pause music">
+        <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </button>
+      <button id="music-mute-btn" class="music-btn music-btn--sub" type="button" aria-label="Mute background music" aria-pressed="false" title="Mute or unmute music">
+        <svg class="icon-unmuted" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      </button>
+      <span class="music-label" id="music-status-label">Carol</span>
+    </div>
+  </div>
+
+  <audio id="bg-music" preload="metadata" loop>
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Main Six-Chapter Interactive Invitation Deck -->
+  <main id="invitation-deck" class="invitation-deck" aria-live="polite">
+
+    <!-- ================================================================
+         PAGE 1 — THE SEALED INVITATION
+         ================================================================ -->
+    <section id="chapter-1" class="chapter chapter--envelope is-active" data-chapter="0" aria-label="The Sealed Invitation">
+      <div class="chapter-bg chapter-bg--burgundy" aria-hidden="true">
+        <div class="velvet-vignette"></div>
+      </div>
+      <div class="golden-bloom" id="golden-bloom" aria-hidden="true"></div>
+
+      <div class="chapter-scroll">
+        <div class="chapter-inner chapter-inner--envelope">
+          <header class="envelope-brand reveal-item" style="--delay: 0.1s">
+            <img src="logo.png" alt="Ankit Sajwan Ministries Logo" class="ministry-logo" data-optional-img="logo" />
+            <p class="eyebrow eyebrow--gold" data-i18n="env.org">FOLJ HYDERABAD</p>
+          </header>
+
+          <div class="envelope-copy reveal-item" style="--delay: 0.24s">
+            <p class="lead-poetic" data-i18n="env.lead">Something beautiful awaits you this Christmas.</p>
+            <p class="sub-whisper" data-i18n="env.invited">You are warmly invited.</p>
+          </div>
+
+          <!-- Interactive 3D Luxury Christmas Envelope -->
+          <div class="envelope-stage reveal-item" style="--delay: 0.38s">
+            <button
+              id="envelope-trigger"
+              class="envelope"
+              type="button"
+              aria-label="Tap to open your invitation"
+            >
+              <span class="envelope-shadow" aria-hidden="true"></span>
+              <span class="envelope-back" aria-hidden="true"></span>
+
+              <!-- Sliding Pearl Ivory Invitation Card -->
+              <span class="envelope-card" aria-hidden="true">
+                <span class="envelope-card-border">
+                  <span class="card-star">✦</span>
+                  <span class="card-kicker" data-i18n="env.cardKicker">FOLJ HYDERABAD</span>
+                  <span class="card-title" data-i18n-html="env.cardTitle">Carols Under the<br />Christmas Lights</span>
+                  <span class="card-date" data-i18n="env.cardDate">18 December 2026</span>
+                </span>
+              </span>
+
+              <!-- Refined Pocket Folds -->
+              <span class="envelope-pocket-left" aria-hidden="true"></span>
+              <span class="envelope-pocket-right" aria-hidden="true"></span>
+              <span class="envelope-pocket-bottom" aria-hidden="true"></span>
+              <span class="envelope-gold-trim" aria-hidden="true"></span>
+
+              <!-- 3D Top Flap -->
+              <span class="envelope-flap" aria-hidden="true">
+                <span class="envelope-flap-inner"></span>
+              </span>
+
+              <!-- Embossed Golden Wax Seal -->
+              <span class="wax-seal" aria-hidden="true">
+                <span class="wax-seal-ring">
+                  <svg class="wax-seal-star" viewBox="0 0 40 40" aria-hidden="true">
+                    <path d="M20 2 L22.8 16.2 L36 20 L22.8 23.8 L20 38 L17.2 23.8 L4 20 L17.2 16.2 Z" />
+                  </svg>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <div class="envelope-actions reveal-item" style="--delay: 0.52s">
+            <p class="tap-prompt" id="tap-prompt" data-i18n="env.tapPrompt">Tap to open your invitation</p>
+            <button id="skip-intro-btn" class="text-link-btn" type="button" data-i18n="env.skip">
+              Skip opening animation
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 2 — THE GRAND CHRISTMAS REVEAL
+         ================================================================ -->
+    <section id="chapter-2" class="chapter chapter--reveal" data-chapter="1" aria-label="The Grand Christmas Reveal">
+      <div class="chapter-bg chapter-bg--evergreen" aria-hidden="true">
+        <div class="optional-photo-layer" data-bg-src="christmas.jpg"></div>
+        <div class="fairy-strand" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="bokeh-layer" aria-hidden="true">
+          <span class="bokeh b1"></span>
+          <span class="bokeh b2"></span>
+          <span class="bokeh b3"></span>
+          <span class="bokeh b4"></span>
+          <span class="bokeh b5"></span>
+          <span class="bokeh b6"></span>
+        </div>
+      </div>
+
+      <!-- Botanical Evergreen Line Accents -->
+      <svg class="evergreen-accent evergreen-accent--tl" viewBox="0 0 220 220" aria-hidden="true">
+        <path d="M0,0 Q75,35 145,115 M25,10 Q55,5 80,25 M45,25 Q30,55 45,82 M75,45 Q108,35 130,52 M95,68 Q80,98 92,126 M120,90 Q150,85 168,105" />
+      </svg>
+      <svg class="evergreen-accent evergreen-accent--br" viewBox="0 0 220 220" aria-hidden="true">
+        <path d="M220,220 Q145,185 75,105 M195,210 Q165,215 140,195 M175,195 Q190,165 175,138 M145,175 Q112,185 90,168 M125,152 Q140,122 128,94 M100,130 Q70,135 52,115" />
+      </svg>
+
+      <div class="chapter-scroll">
+        <div class="chapter-inner chapter-inner--centered">
+          <!-- Bethlehem Star -->
+          <div class="bethlehem-star reveal-item" style="--delay: 0.1s" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <radialGradient id="starGlow2" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F5EDDF" stop-opacity="0.95" />
+                  <stop offset="40%" stop-color="#C9A875" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#C9A875" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="48" fill="url(#starGlow2)" />
+              <path class="star-ray" d="M60 6 L63.5 54.5 L108 60 L63.5 65.5 L60 114 L56.5 65.5 L12 60 L56.5 54.5 Z" />
+              <path class="star-ray-minor" d="M60 28 L62 58 L92 60 L62 62 L60 92 L58 62 L28 60 L58 58 Z" transform="rotate(45 60 60)" />
+            </svg>
+          </div>
+
+          <p class="eyebrow eyebrow--gold reveal-item" style="--delay: 0.22s" data-i18n="reveal.presents">FOLJ HYDERABAD PRESENTS</p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-line hero-line--serif reveal-item" style="--delay: 0.36s" data-i18n="reveal.titleLine1">Carols</span>
+            <span class="hero-line hero-line--script reveal-item" style="--delay: 0.52s" data-i18n="reveal.titleLine2">Under the</span>
+            <span class="hero-line hero-line--display reveal-item" style="--delay: 0.68s" data-i18n="reveal.titleLine3">Christmas Lights</span>
+          </h1>
+
+          <div class="gold-divider reveal-item" style="--delay: 0.82s" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+
+          <p class="tagline reveal-item" style="--delay: 0.94s" data-i18n="reveal.tagline">
+            One Saviour. One Family. One Beautiful Celebration.
+          </p>
+
+          <p class="hero-date reveal-item" style="--delay: 1.06s" data-i18n="reveal.date">18 December 2026</p>
+
+          <p class="hero-subtitle reveal-item" style="--delay: 1.18s" data-i18n="reveal.subtitle">
+            An evening of worship, joy and the wonder of Christmas.
+          </p>
+
+          <div class="cta-wrap reveal-item" style="--delay: 1.32s">
+            <button class="btn btn--gold-outline" type="button" data-goto="2">
+              <span data-i18n="reveal.cta">Discover the Celebration</span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </button>
+          </div>
+
+          <p class="swipe-hint reveal-item" style="--delay: 1.48s" data-i18n="reveal.swipeHint">
+            Swipe to discover more.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 3 — THE REASON FOR THE SEASON
+         ================================================================ -->
+    <section id="chapter-3" class="chapter chapter--scripture" data-chapter="2" aria-label="The Reason for the Season">
+      <div class="chapter-bg chapter-bg--midnight" aria-hidden="true">
+        <div class="optional-photo-layer" data-bg-src="bethlehem.jpg"></div>
+        <div class="celestial-halo" aria-hidden="true"></div>
+      </div>
+
+      <div class="chapter-scroll">
+        <div class="chapter-inner chapter-inner--scripture">
+          <div class="bethlehem-star bethlehem-star--sm reveal-item" style="--delay: 0.1s" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <path class="star-ray" d="M60 8 L63 55 L106 60 L63 65 L60 112 L57 65 L14 60 L57 55 Z" />
+            </svg>
+          </div>
+
+          <p class="eyebrow eyebrow--muted reveal-item" style="--delay: 0.2s" data-i18n="scripture.eyebrow">THE REASON FOR THE SEASON</p>
+          <h2 class="section-heading section-heading--ivory reveal-item" style="--delay: 0.34s" data-i18n="scripture.heading">
+            The Light of the World
+          </h2>
+
+          <figure class="scripture-card scripture-card--primary reveal-item" style="--delay: 0.52s">
+            <blockquote class="scripture-quote" data-i18n="scripture.quote1">
+              “For unto us a child is born, unto us a son is given.”
+            </blockquote>
+            <figcaption class="scripture-ref" data-i18n="scripture.ref1">— Isaiah 9:6, KJV</figcaption>
+          </figure>
+
+          <p class="editorial-body editorial-body--ivory reveal-item" style="--delay: 0.72s" data-i18n="scripture.body">
+            Christmas is the celebration of the greatest gift ever given — Jesus Christ, our Saviour, our hope and the light of the world.
+          </p>
+
+          <div class="gold-divider gold-divider--subtle reveal-item" style="--delay: 0.88s" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+
+          <figure class="scripture-card scripture-card--secondary reveal-item" style="--delay: 1.02s">
+            <blockquote class="scripture-quote scripture-quote--sm" data-i18n="scripture.quote2">
+              “For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”
+            </blockquote>
+            <figcaption class="scripture-ref" data-i18n="scripture.ref2">— Luke 2:11, KJV</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 4 — CELEBRATING AS ONE FAMILY (FOUNDERS)
+         ================================================================ -->
+    <section id="chapter-4" class="chapter chapter--founders" data-chapter="3" aria-label="Celebrating as One Family">
+      <div class="chapter-bg chapter-bg--ivory" aria-hidden="true"></div>
+
+      <div class="chapter-scroll">
+        <div class="chapter-inner chapter-inner--founders">
+          <p class="eyebrow eyebrow--brass reveal-item" style="--delay: 0.1s" data-i18n="founders.eyebrow">CELEBRATING AS ONE FAMILY</p>
+          <h2 class="section-heading section-heading--evergreen reveal-item" style="--delay: 0.22s" data-i18n="founders.heading">
+            One Family. One Faith. One Celebration.
+          </h2>
+
+          <!-- Editorial Frame (Adapts seamlessly to portrait or landscape photo) -->
+          <div class="founders-frame-wrap reveal-item reveal-item--photo" style="--delay: 0.38s">
+            <div class="founders-frame">
+              <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+              <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+              <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+              <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+
+              <div class="founders-photo-mat">
+                <img
+                  src="founders.jpg"
+                  alt="Apostle Ankit Sajwan and Pastor Monika Sajwan"
+                  class="founders-photo"
+                  id="founders-photo"
+                  loading="eager"
+                />
+                <!-- Clean ministry-branded fallback shown only if image is unavailable -->
+                <div class="founders-photo-fallback" id="founders-fallback" aria-hidden="true">
+                  <span class="fallback-star">✦</span>
+                  <p class="fallback-title" data-i18n="founders.fallbackTitle">Ankit Sajwan Ministries</p>
+                  <p class="fallback-subtitle" data-i18n="founders.fallbackSub">FOLJ Hyderabad</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="founders-caption reveal-item" style="--delay: 0.56s">
+            <p class="founders-names">
+              <span class="founder-primary" data-i18n="founders.name1">APOSTLE ANKIT SAJWAN</span><br />
+              <span class="founder-secondary" data-i18n="founders.name2">&amp; PASTOR MONIKA SAJWAN</span>
+            </p>
+            <p class="founders-role" data-i18n="founders.role">Founders — Ankit Sajwan Ministries</p>
+          </div>
+
+          <div class="gold-divider gold-divider--brass reveal-item" style="--delay: 0.68s" aria-hidden="true">
+            <span></span><i>✦</i><span></span>
+          </div>
+
+          <p class="editorial-body editorial-body--evergreen reveal-item" style="--delay: 0.8s" data-i18n="founders.message">
+            This Christmas, let us come together as one family to celebrate the birth of our Lord Jesus Christ, rejoice in His goodness and share the beauty of fellowship.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 5 — SAVE THE DATE
+         ================================================================ -->
+    <section id="chapter-5" class="chapter chapter--details" data-chapter="4" aria-label="Save the Date">
+      <div class="chapter-bg chapter-bg--evergreen-deep" aria-hidden="true"></div>
+
+      <div class="chapter-scroll">
+        <div class="chapter-inner chapter-inner--details">
+          <p class="eyebrow eyebrow--gold reveal-item" style="--delay: 0.1s" data-i18n="details.eyebrow">SAVE THE DATE</p>
+          <h2 class="section-heading section-heading--ivory reveal-item" style="--delay: 0.22s" data-i18n="details.heading">
+            An Evening to Remember
+          </h2>
+
+          <!-- Luxury Architectural Calendar Card -->
+          <div class="date-card reveal-item" style="--delay: 0.36s">
+            <div class="date-card-day" data-i18n="details.day">FRIDAY</div>
+            <div class="date-card-num" data-i18n="details.dateNum">18</div>
+            <div class="date-card-month" data-i18n="details.monthYear">DECEMBER 2026</div>
+
+            <div class="date-card-rule" aria-hidden="true"></div>
+
+            <div class="date-card-meta">
+              <p class="meta-time">
+                <span data-i18n="details.time">5:00 PM — 8:00 PM</span>
+                <span class="meta-tz" data-i18n="details.tz">IST</span>
+              </p>
+              <p class="meta-venue" data-i18n="details.venue">Chirag Cafe, Secunderabad</p>
+            </div>
+          </div>
+
+          <!-- Live Countdown -->
+          <div class="countdown-wrap reveal-item" style="--delay: 0.5s" aria-label="Countdown to the celebration">
+            <div id="countdown-grid" class="countdown-grid">
+              <div class="countdown-unit">
+                <span class="countdown-value" id="cd-days">00</span>
+                <span class="countdown-label" data-i18n="details.cdDays">Days</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="cd-hours">00</span>
+                <span class="countdown-label" data-i18n="details.cdHours">Hours</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="cd-minutes">00</span>
+                <span class="countdown-label" data-i18n="details.cdMinutes">Minutes</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-unit">
+                <span class="countdown-value" id="cd-seconds">00</span>
+                <span class="countdown-label" data-i18n="details.cdSeconds">Seconds</span>
+              </div>
+            </div>
+            <p id="countdown-status" class="countdown-status is-hidden"></p>
+          </div>
+
+          <!-- Minimal Activities Strip -->
+          <ul class="activities-list reveal-item" style="--delay: 0.64s" aria-label="Evening Highlights">
+            <li data-i18n="details.act1">Christmas Carols</li>
+            <li data-i18n="details.act2">Joyful Fellowship</li>
+            <li data-i18n="details.act3">Tea, Coffee &amp; Snacks</li>
+          </ul>
+
+          <!-- Calendar & Directions Buttons -->
+          <div class="button-row reveal-item" style="--delay: 0.78s">
+            <a id="google-calendar-btn" class="btn btn--gold-solid" href="#" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+              <span data-i18n="details.googleCal">Google Calendar</span>
+            </a>
+
+            <button id="add-calendar-btn" class="btn btn--gold-outline" type="button">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+              <span data-i18n="details.downloadIcs">Save ICS File</span>
+            </button>
+
+            <a id="directions-btn" class="btn btn--gold-outline" data-directions-link href="https://www.google.com/maps/search/?api=1&query=Chirag+Cafe,+Secunderabad" target="_blank" rel="noopener noreferrer">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              <span data-i18n="details.directions">Get Directions</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PAGE 6 — YOUR INVITATION & CHRISTMAS BLESSING
+         ================================================================ -->
+    <section id="chapter-6" class="chapter chapter--blessing" data-chapter="5" aria-label="Your Invitation and Christmas Blessing">
+      <div class="chapter-bg chapter-bg--candlelight" aria-hidden="true">
+        <div class="candle-glow candle-glow--left"></div>
+        <div class="candle-glow candle-glow--right"></div>
+      </div>
+
+      <div class="chapter-scroll">
+        <div class="chapter-inner chapter-inner--blessing">
+          <div class="bethlehem-star bethlehem-star--sm reveal-item" style="--delay: 0.1s" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <path class="star-ray" d="M60 8 L63 55 L106 60 L63 65 L60 112 L57 65 L14 60 L57 55 Z" />
+            </svg>
+          </div>
+
+          <h2 class="section-heading section-heading--gold reveal-item" style="--delay: 0.22s" data-i18n="blessing.heading">
+            There Is a Place for You
+          </h2>
+
+          <p class="editorial-body editorial-body--ivory reveal-item" style="--delay: 0.34s" data-i18n="blessing.invite">
+            Bring your family, invite your friends, and join us for a beautiful evening of Christmas carols, joyful fellowship and the celebration of our Saviour.
+          </p>
+
+          <figure class="scripture-card scripture-card--blessing reveal-item" style="--delay: 0.46s">
+            <blockquote class="scripture-quote scripture-quote--sm" data-i18n="blessing.quote">
+              “Glory to God in the highest, and on earth peace, good will toward men.”
+            </blockquote>
+            <figcaption class="scripture-ref" data-i18n="blessing.ref">— Luke 2:14, KJV</figcaption>
+          </figure>
+
+          <div class="blessing-closing reveal-item" style="--delay: 0.58s">
+            <p class="blessing-wish" data-i18n="blessing.wish">
+              May the joy of Christ fill your heart, your home and your Christmas.
+            </p>
+            <p class="merry-script" data-i18n="blessing.merry">Merry Christmas</p>
+            <p class="sign-off">
+              <span data-i18n="blessing.withLove">With love,</span><br />
+              <strong data-i18n="blessing.org">FOLJ HYDERABAD</strong>
+            </p>
+          </div>
+
+          <!-- Compact Framed Invitation Poster Preview (Hidden automatically if poster.jpg is missing) -->
+          <div id="poster-preview-card" class="poster-preview-wrap is-hidden reveal-item" style="--delay: 0.7s">
+            <button id="poster-preview-trigger" class="poster-preview-btn" type="button" aria-label="View full invitation poster">
+              <span class="poster-preview-frame">
+                <img src="poster.jpg" alt="Official Christmas Carols Invitation Poster" class="poster-preview-img" />
+              </span>
+              <span class="poster-preview-caption" data-i18n="poster.tapToView">Tap to view full poster</span>
+            </button>
+          </div>
+
+          <!-- Primary & Secondary Sharing / Poster Actions -->
+          <div class="blessing-actions reveal-item" style="--delay: 0.82s">
+            <!-- Prominent Primary Action: Share Interactive Website Invitation -->
+            <button id="share-invitation-btn" class="btn btn--gold-solid btn--primary-wide" type="button">
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.82 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.05.91 2.2.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.13.07.72-.17 1.4z"/></svg>
+              <span data-i18n="actions.shareInteractive">Share Interactive Invitation</span>
+            </button>
+
+            <!-- Secondary Actions Grid -->
+            <div class="secondary-actions">
+              <button id="share-poster-btn" class="btn btn--gold-outline btn--sm is-hidden" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+                <span data-i18n="actions.sharePoster">Share Invitation Poster</span>
+              </button>
+
+              <button id="view-poster-btn" class="btn btn--gold-outline btn--sm is-hidden" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                <span data-i18n="actions.viewPoster">View Poster</span>
+              </button>
+
+              <button id="save-poster-btn" class="btn btn--gold-outline btn--sm is-hidden" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                <span data-i18n="actions.savePoster">Save Poster</span>
+              </button>
+
+              <button id="copy-link-btn" class="btn btn--ghost btn--sm" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                <span data-i18n="actions.copyLink">Copy Link</span>
+              </button>
+
+              <button id="replay-btn" class="btn btn--ghost btn--sm" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                <span data-i18n="actions.experienceAgain">Experience Again</span>
+              </button>
+            </div>
+          </div>
+
+          <footer class="blessing-footer reveal-item" style="--delay: 0.94s">
+            <img src="logo.png" alt="Ankit Sajwan Ministries Logo" class="ministry-logo ministry-logo--footer" data-optional-img="logo" />
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Refined Bottom Navigation & Page Progress Indicator -->
+  <nav id="chapter-nav" class="chapter-nav is-hidden" aria-label="Invitation pages navigation">
+    <button id="prev-btn" class="nav-arrow" type="button" aria-label="Previous page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+    </button>
+
+    <div class="nav-center">
+      <div class="progress-dots" id="progress-dots" role="tablist" aria-label="Chapter progress">
+        <button class="progress-dot is-active" type="button" role="tab" aria-selected="true" aria-label="Page 1" data-goto="0"></button>
+        <button class="progress-dot" type="button" role="tab" aria-selected="false" aria-label="Page 2" data-goto="1"></button>
+        <button class="progress-dot" type="button" role="tab" aria-selected="false" aria-label="Page 3" data-goto="2"></button>
+        <button class="progress-dot" type="button" role="tab" aria-selected="false" aria-label="Page 4" data-goto="3"></button>
+        <button class="progress-dot" type="button" role="tab" aria-selected="false" aria-label="Page 5" data-goto="4"></button>
+        <button class="progress-dot" type="button" role="tab" aria-selected="false" aria-label="Page 6" data-goto="5"></button>
+      </div>
+      <span id="page-counter" class="page-counter" aria-live="off">01 / 06</span>
+    </div>
+
+    <button id="next-btn" class="nav-arrow" type="button" aria-label="Next page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+    </button>
+  </nav>
+
+  <!-- Full-Screen Zoomable Event Poster Modal -->
+  <div id="poster-modal" class="poster-modal" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title" hidden>
+    <div class="poster-modal-backdrop" id="poster-backdrop"></div>
+    <div class="poster-modal-dialog">
+      <div class="poster-modal-header">
+        <span id="poster-modal-title" class="poster-modal-title" data-i18n="poster.modalTitle">Official Event Poster</span>
+        <div class="poster-modal-controls">
+          <button id="poster-zoom-btn" class="poster-ctrl-btn" type="button" aria-label="Zoom poster" aria-pressed="false" title="Zoom in or out">
+            <svg class="icon-zoom-in" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg>
+            <svg class="icon-zoom-out" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM7 9h5v1H7z"/></svg>
+          </button>
+          <button id="poster-close-btn" class="poster-ctrl-btn" type="button" aria-label="Close poster">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="poster-modal-body" id="poster-modal-body">
+        <img id="poster-modal-img" src="poster.jpg" alt="Carols Under the Christmas Lights Official Event Poster" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
