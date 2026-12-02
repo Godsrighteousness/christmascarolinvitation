@@ -1025,6 +1025,9 @@ const TRANSLATIONS = {
         control.classList.remove('is-hidden');
         updateMusicLabels();
       }
+      if (audioEl.paused && !state.userPausedMusic) {
+        startPlayback(true);
+      }
     };
 
     const hideControl = () => {
@@ -1078,8 +1081,9 @@ const TRANSLATIONS = {
       startPlayback(true);
     }
 
-    // 1. Try starting immediately when the website opens
+    // 1. Try starting immediately when the website opens and once buffered
     startPlayback(true);
+    window.addEventListener('load', () => startPlayback(true), { once: true });
 
     // 2. If the browser requires a tap first (standard on iOS/Android), start seamlessly on the very first touch anywhere (including tapping the envelope)
     unlockEvents.forEach((evt) => {
