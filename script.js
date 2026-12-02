@@ -14,7 +14,7 @@ const INVITATION_CONFIG = {
   startISO: '2026-12-18T17:00:00+05:30',
   endISO: '2026-12-18T20:00:00+05:30',
   // Editable Google Maps URL — replace with your exact Maps link anytime
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chirag+Cafe,+Secunderabad',
+  mapsUrl: 'https://www.google.com/maps/place/Chirag/@17.4445087,78.5025551,17z/data=!3m1!4b1!4m6!3m5!1s0x3bcb9b53f34ff71d:0x8c02d683bf1df1b1!8m2!3d17.4445087!4d78.5025551!16s%2Fg%2F11yqvqd28s?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D',
   // Contact WhatsApp number (international format without +)
   contactPhone: '919623229245',
   // Optional: set your hosted HTTPS URL here (e.g. 'https://yourusername.github.io/folj-christmas/')
